@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3cp2esi6ombc"]
+
+[ext_resource type="Script" uid="uid://beq2rnesknj7" path="res://scenes/bullets/shuriken/shuriken_bullet_2.gd" id="1_nrwef"]
+[ext_resource type="Texture2D" uid="uid://dm3euktmg4ooi" path="res://scenes/bullets/shuriken/shuriken.png" id="2_q7exc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_064jw"]
+
+[node name="ShurikenBullet2" type="Node2D"]
+light_mask = 2
+visibility_layer = 5
+script = ExtResource("1_nrwef")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_q7exc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_064jw")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

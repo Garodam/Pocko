@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://derofngoonwt5"]
+
+[ext_resource type="Script" uid="uid://bsrousdgyghrp" path="res://scenes/Enemies/enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://b0o5cmta6c32d" path="res://Topdown Assets/Sprites/Entities/Ghost/ghost.png" id="1_7k104"]
+[ext_resource type="PackedScene" uid="uid://d34jsfi3c78dd" path="res://scenes/components/health_component.tscn" id="3_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gyqm"]
+atlas = ExtResource("1_7k104")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
+atlas = ExtResource("1_7k104")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iifgy"]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_4gyqm")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_qi2p4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qi2p4"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+radius = 17.0294
+
+[node name="enemy" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_4gyqm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_iifgy")
+animation = &"idle"
+frame = 1
+frame_progress = 0.945605
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_qi2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4gyqm")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_4ra3w")]
+
+[connection signal="on_damaged" from="HealthComponent" to="." method="_on_health_component_on_damaged"]
+[connection signal="on_defeated" from="HealthComponent" to="." method="_on_health_component_on_defeated"]

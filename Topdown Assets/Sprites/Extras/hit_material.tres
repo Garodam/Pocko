@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dryws4dw5atck"]
+
+[ext_resource type="Shader" uid="uid://be0k7afw84kki" path="res://Topdown Assets/Sprites/Extras/hit.gdshader" id="1_sy8ck"]
+
+[resource]
+shader = ExtResource("1_sy8ck")

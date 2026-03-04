@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BulletData" load_steps=5 format=3 uid="uid://0iiuijhqbeab"]
+
+[ext_resource type="Texture2D" uid="uid://dvrlyma17kj5r" path="res://Topdown Assets/Sprites/Extras/bullet21.png" id="1_k10c3"]
+[ext_resource type="Texture2D" uid="uid://cxhcrk7bvp1nl" path="res://Topdown Assets/Sprites/Extras/bullet22.png" id="2_1ks5o"]
+[ext_resource type="Script" uid="uid://xyc0ny8udvm1" path="res://data/bullet_data.gd" id="2_k10c3"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_lmutw"]
+frames = 2
+frame_0/texture = ExtResource("1_k10c3")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("2_1ks5o")
+frame_1/duration = 0.2
+
+[resource]
+script = ExtResource("2_k10c3")
+bullet_sprite = SubResource("AnimatedTexture_lmutw")
+bullet_color = Color(1, 1, 1, 1)
+damage = 1.0
+metadata/_custom_type_script = "uid://xyc0ny8udvm1"
